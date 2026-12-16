@@ -1,13 +1,11 @@
-# Hexaware Training Assignments
+# Day 3 Assignments
 
-This repository contains my daily assignments completed during the Hexaware training programme.
+All three assignments below are part of Day 3.
 
-## Daily work
-
-| Day | Assignment | Jira project |
+| Task | Assignment | Jira backlog |
 |---|---|---|
-| Day 1 | Online Grocery Delivery | [GROC Backlog](https://durgashreeprabakaran.atlassian.net/jira/software/projects/GROC/boards/5/backlog) |
-| Day 2 | Insurance Claims Portal | [INS Backlog](https://durgashreeprabakaran.atlassian.net/jira/software/projects/INS/boards/6/backlog) |
-| Day 3 | Hospital Appointment Booking | [HAB Backlog](https://durgashreeprabakaran.atlassian.net/jira/software/projects/HAB/boards/7/backlog) |
+| Task 1 | Online Grocery Delivery | [GROC](https://durgashreeprabakaran.atlassian.net/jira/software/projects/GROC/boards/5/backlog) |
+| Task 2 | Insurance Claims Portal | [INS](https://durgashreeprabakaran.atlassian.net/jira/software/projects/INS/boards/6/backlog) |
+| Task 3 | Hospital Appointment Booking | [HAB](https://durgashreeprabakaran.atlassian.net/jira/software/projects/HAB/boards/7/backlog) |
 
-Each day's folder contains task documentation and a place to add screenshots or other evidence. I will update the folders as I complete each day's work.
+Each task has separate folders for its documentation and Jira screenshots/evidence.

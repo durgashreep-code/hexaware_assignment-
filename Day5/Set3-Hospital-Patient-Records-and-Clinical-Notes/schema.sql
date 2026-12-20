@@ -32,7 +32,7 @@ CREATE TABLE Visit (
     Diagnosis VARCHAR(200),
     Prescription VARCHAR(200),
     CONSTRAINT CK_VisitDate
-        CHECK (VisitDate >= '2000-01-01' AND VisitDate <= CAST(GETDATE() AS DATE)),
+        CHECK (VisitDate >= '2000-01-01' AND VisitDate <= '2099-12-31'),
     CONSTRAINT FK_Visit_Patient
         FOREIGN KEY (PatientID) REFERENCES Patient(PatientID),
     CONSTRAINT FK_Visit_Doctor

@@ -1,0 +1,43 @@
+use("HospitalRecordsDB");
+
+db.createCollection("clinical_notes", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["patientId", "diagnosis", "noteType", "noteDate"],
+      properties: {
+        patientId: { bsonType: "int" },
+        diagnosis: { bsonType: "string" },
+        noteType: { bsonType: "string" },
+        noteDate: { bsonType: "date" }
+      }
+    }
+  }
+});
+
+db.clinical_notes.insertMany([
+  {
+    patientId: 1,
+    diagnosis: "High Blood Pressure",
+    noteType: "General",
+    noteDate: new Date(),
+    notes: "Patient advised to monitor blood pressure.",
+    doctor: "Dr. Kumar"
+  },
+  {
+    patientId: 2,
+    diagnosis: "Migraine",
+    noteType: "Detailed",
+    noteDate: new Date(),
+    symptoms: ["Headache", "Nausea"],
+    treatment: {
+      medicine: "Pain Relief",
+      advice: "Take proper rest"
+    }
+  }
+]);
+
+// Find clinical notes by diagnosis
+db.clinical_notes.find({
+  diagnosis: "Migraine"
+});

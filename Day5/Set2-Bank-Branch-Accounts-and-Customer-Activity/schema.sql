@@ -81,10 +81,4 @@ SELECT * FROM dbo.OperationDemo;
 -- DROP removes the table structure and its data.
 DROP TABLE dbo.OperationDemo;
 GO
-
--- Rollback demonstration: the inserted row is undone.
-BEGIN TRANSACTION;
-INSERT INTO dbo.CustomerActivity (CustomerID, ActivityType, ActivityDetails)
-VALUES (1, 'Test', 'This row will be rolled back');
-ROLLBACK TRANSACTION;
-GO
+\n

@@ -9,7 +9,7 @@ Design a hospital database using SQL Server and MongoDB.
 - [collections.js](collections.js) – creates a validated MongoDB collection, inserts two different note shapes and queries by diagnosis.
 - [ER-Diagram.md](ER-Diagram.md) – entities, relationships and three assumptions.
 - [Normalization.md](Normalization.md) – anomalies, decomposition and 3NF explanation.
-- Screenshots – execution evidence to be added after running the scripts.
+- [Screenshots](Screenshots/) – SQL Server and MongoDB execution screenshots.
 
 ## Assignment Tasks
 1. Normalise the hospital's wide sheet into Patient, Doctor, Department, Visit and Billing.
@@ -19,9 +19,12 @@ Design a hospital database using SQL Server and MongoDB.
 5. Create a MongoDB clinical-notes collection with JSON Schema validation, insert two different document shapes and query by diagnosis.
 
 ## Execution Status
-- GitHub documentation and scripts are prepared.
-- SQL Server and MongoDB execution: **pending verification**.
-- Screenshots: **to be added after execution**.
+- SQL Server schema and sample data: **executed successfully**.
+- Patient visit query: **10 rows retrieved**.
+- Doctors in Cardiology query: **2 rows retrieved**.
+- MongoDB validated collection: **created successfully**.
+- MongoDB clinical notes: **two document shapes inserted; diagnosis query verified**.
+- Execution screenshots: uploaded to [Screenshots](Screenshots/).
 
 ## Tools
 - SQL Server 2025 / SSMS

@@ -81,4 +81,4 @@ SELECT * FROM dbo.OperationDemo;
 -- DROP removes the table structure and its data.
 DROP TABLE dbo.OperationDemo;
 GO
-\n
+

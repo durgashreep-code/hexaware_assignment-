@@ -1,8 +1,8 @@
 /* Day 6 - Set 1: Retail Sales Reporting
    Run the complete script in SSMS. Uses its own database. */
-IF DB_ID('Day6_RetailDB') IS NULL CREATE DATABASE Day6_RetailDB;
+IF DB_ID('Day6_RetailReportingDB') IS NULL CREATE DATABASE Day6_RetailReportingDB;
 GO
-USE Day6_RetailDB;
+USE Day6_RetailReportingDB;
 GO
 IF OBJECT_ID('dbo.Order_Items','U') IS NOT NULL DROP TABLE dbo.Order_Items;
 IF OBJECT_ID('dbo.Orders','U') IS NOT NULL DROP TABLE dbo.Orders;

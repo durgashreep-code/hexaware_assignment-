@@ -58,7 +58,7 @@ SELECT s.ShipmentID,o.HubName AS OriginHub,d.HubName AS DestinationHub FROM Ship
 -- Subqueries: IN, EXISTS, ANY and ALL.
 SELECT CustomerName FROM Customers WHERE CustomerID IN (SELECT CustomerID FROM Shipments WHERE ShippingCost>900);
 SELECT c.CarrierName FROM Carriers c WHERE EXISTS (SELECT 1 FROM Shipments s WHERE s.CarrierID=c.CarrierID);
-SELECT CarrierName FROM Carriers WHERE CarrierID IN (SELECT CarrierID FROM Shipments GROUP BY CarrierID HAVING AVG(CAST(DATEDIFF(day,ShipDate,DeliveryDate) AS decimal(10,2))) > (SELECT AVG(CAST(DATEDIFF(day,ShipDate,DeliveryDate) AS decimal(10,2))) FROM Shipments WHERE DeliveryDate IS NOT NULL);
+SELECT CarrierName FROM Carriers WHERE CarrierID IN (SELECT CarrierID FROM Shipments GROUP BY CarrierID HAVING AVG(CAST(DATEDIFF(day,ShipDate,DeliveryDate) AS decimal(10,2))) > (SELECT AVG(CAST(DATEDIFF(day,ShipDate,DeliveryDate) AS decimal(10,2))) FROM Shipments WHERE DeliveryDate IS NOT NULL));
 SELECT ShipmentID,ShippingCost FROM Shipments WHERE ShippingCost > ANY (SELECT ShippingCost FROM Shipments WHERE CarrierID=2);
 SELECT ShipmentID,ShippingCost FROM Shipments WHERE ShippingCost >= ALL (SELECT ShippingCost FROM Shipments WHERE CarrierID=1);
 -- Rewrite example A: IN subquery and equivalent JOIN.

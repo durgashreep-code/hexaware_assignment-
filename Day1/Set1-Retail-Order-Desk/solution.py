@@ -29,16 +29,13 @@ def binary_search(records, order_id):
 def bubble_sort_amount(records):
     data = records[:]
     n = len(data)
-    for pass_no in range(min(3, n - 1)):
+    for pass_no in range(n - 1):
         for j in range(n - 1 - pass_no):
             if data[j]["amount"] < data[j + 1]["amount"]:
                 data[j], data[j + 1] = data[j + 1], data[j]
-        print(f"Bubble pass {pass_no + 1}:",
-              [round(x["amount"], 2) for x in data[:5]])
-    for i in range(3, n):
-        for j in range(n - 1 - i):
-            if data[j]["amount"] < data[j + 1]["amount"]:
-                data[j], data[j + 1] = data[j + 1], data[j]
+        if pass_no < 3:
+            print(f"Bubble pass {pass_no + 1}:",
+                  [round(x["amount"], 2) for x in data[:5]])
     return data
 
 

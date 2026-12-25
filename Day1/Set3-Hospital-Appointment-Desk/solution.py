@@ -84,7 +84,7 @@ class Stack:
 
 
 def max_appointments(intervals):
-    """Maximum total appointment duration for non-overlapping intervals."""
+    """Maximum number of non-overlapping appointments using DP."""
     jobs = sorted(intervals, key=lambda x: x[1])
     ends = [job[1] for job in jobs]
     previous = []
@@ -96,8 +96,8 @@ def max_appointments(intervals):
                 break
         previous.append(compatible)
     dp = [0] * (len(jobs) + 1)
-    for i, job in enumerate(jobs, start=1):
-        include = job[2] + dp[previous[i - 1] + 1]
+    for i in range(1, len(jobs) + 1):
+        include = 1 + dp[previous[i - 1] + 1]
         exclude = dp[i - 1]
         dp[i] = max(include, exclude)
     return dp[-1]
@@ -138,10 +138,13 @@ def main():
 
     schedule = [(9, 11, 2), (10, 12, 3), (11, 13, 2),
                 (13, 15, 2), (14, 17, 3)]
-    print("DP maximum appointment duration:", max_appointments(schedule))
-    print("Greedy earliest-finish duration:",
-          sum(x[2] for x in sorted(schedule, key=lambda x: x[1])
-              if x[0] >= 0))  # simple baseline; DP handles overlaps optimally
+    print("DP maximum appointment count:", max_appointments(schedule))
+    greedy_count, last_end = 0, -1
+    for start_time, end_time, duration in sorted(schedule, key=lambda x: x[1]):
+        if start_time >= last_end:
+            greedy_count += 1
+            last_end = end_time
+    print("Greedy earliest-finish appointment count:", greedy_count)
     print("Complexities: linear O(n), binary O(log n), selection O(n^2),")
     print("quick sort average O(n log n), hash duplicate check O(n) average,")
     print("appointment DP O(n^2) in this simple implementation.")
